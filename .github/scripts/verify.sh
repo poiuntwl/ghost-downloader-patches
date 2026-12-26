@@ -12,7 +12,9 @@ tools=$(ls -d "$ANDROID_HOME"/build-tools/* | sort -V | tail -1)
 cert=$("$tools/apksigner" verify --print-certs "$out/original.apk" | sed -n 's/.*certificate SHA-256 digest: //p' | head -1)
 grep -rq "$cert" patches/src/main/kotlin || { echo "Unexpected signing certificate: $cert"; exit 1; }
 
-mpp=$(ls patches/build/libs/patches-*.mpp | grep -vE 'sources|javadoc' | head -1)
+find . -name '*.mp[pe]' -not -path './node_modules/*' -exec ls -l {} +
+mpp=$(find patches/build -name '*.mpp' -not -name '*sources*' -not -name '*javadoc*' | head -1)
+[ -n "$mpp" ] || { echo "No patches file was built"; exit 1; }
 java -jar "$out/desktop.jar" patch -p "$mpp" --exclusive -e "Start on boot" -e "Show in external downloader lists" \
   -o "$out/patched.apk" "$out/original.apk"
 
