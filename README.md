@@ -18,11 +18,11 @@ Update the same way. The updater inside the app downloads the unpatched official
 ## Patches
 
 <!-- PATCHES_START -->
-> **[v1.0.1](https://github.com/poiuntwl/ghost-downloader-patches/releases/tag/v1.0.1)**&nbsp;&nbsp;&middot;&nbsp;&nbsp;`main`&nbsp;&nbsp;&middot;&nbsp;&nbsp;**2 patches** across **1 app**&nbsp;&nbsp;&middot;&nbsp;&nbsp;[Full details](PATCHES.md)
+> **[v1.0.2](https://github.com/poiuntwl/ghost-downloader-patches/releases/tag/v1.0.2)**&nbsp;&nbsp;&middot;&nbsp;&nbsp;`main`&nbsp;&nbsp;&middot;&nbsp;&nbsp;**2 patches** across **1 app**&nbsp;&nbsp;&middot;&nbsp;&nbsp;[Full details](PATCHES.md)
 
 | # | App | Patches | Version | Package |
 |---|---|---|---|---|
-| 1 | [**Ghost Downloader**](PATCHES.md#ghost-downloader-comxychrghostdownloader) | 2 | `4.7.1` | [`com.xychr.ghostdownloader`](https://play.google.com/store/apps/details?id=com.xychr.ghostdownloader) |
+| 1 | [**Ghost Downloader**](PATCHES.md#ghost-downloader-comxychrghostdownloader) | 2 | `4.7.3` | [`com.xychr.ghostdownloader`](https://play.google.com/store/apps/details?id=com.xychr.ghostdownloader) |
 <!-- PATCHES_END -->
 
 ## Development

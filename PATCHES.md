@@ -1,12 +1,12 @@
 # Patches
 
-> Generated from `patches-list.json` — **v1.0.1** (`main`) · **2 patches** across **1 app** · back to [README](README.md)
+> Generated from `patches-list.json` — **v1.0.2** (`main`) · **2 patches** across **1 app** · back to [README](README.md)
 
 ---
 
 ## Ghost Downloader (com.xychr.ghostdownloader)
 
-**Supported versions:** `4.7.1`
+**Supported versions:** `4.7.3`
 
 | Patch | Details |
 |---|---|
