@@ -29,7 +29,7 @@ Update the same way. The updater inside the app downloads the unpatched official
 
 Every push to `main` builds the patches, applies them to the latest official APK and checks the result (`.github/scripts/verify.sh`). `feat:`, `fix:` and `bump:` commits then publish a release.
 
-For a new app version, change `version` in `Constants.kt` and commit as `bump: Support <version>`. Morphe Manager then shows it as an app update.
+New app versions are picked up daily (`.github/workflows/app_version.yml`): if the patches still apply to the new APK, it is added as supported and a release is published. Morphe Manager then shows it as an app update. If they no longer apply, the run fails and nothing is published.
 
 ## License
 

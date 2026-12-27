@@ -1,6 +1,8 @@
 #!/usr/bin/env bash
 # Applies the built patches to the latest official APK and checks the resulting manifest and code.
 set -euo pipefail
+DESKTOP_VERSION=2.8.0
+DESKTOP_SHA256=75553a93e8fe8e12032a0e0ce1129191a8acd6e8198362e43dc2611214e5ead0
 out=build/verify; mkdir -p "$out"
 ./gradlew :patches:buildAndroid --no-daemon
 

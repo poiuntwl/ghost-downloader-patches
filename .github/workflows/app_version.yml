@@ -1,0 +1,70 @@
+name: Check app version
+
+# Supports a new Ghost Downloader version once the patches are confirmed to apply to it.
+# If they do not, this run fails and nothing is published.
+on:
+  schedule:
+    - cron: '23 5 * * *'
+  workflow_dispatch:
+
+concurrency: app-version
+
+permissions:
+  contents: write
+  actions: write
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    env:
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - uses: actions/checkout@v7
+
+      - name: Compare versions
+        id: version
+        run: |
+          supported=$(sed -n 's/.*version = "\([0-9.]*\)".*/\1/p' patches/src/main/kotlin/io/github/poiuntwl/ghost/Constants.kt)
+          release=$(gh api repos/XiaoYouChR/Ghost-Downloader-3/releases/latest)
+          latest=$(jq -r '.tag_name | ltrimstr("v")' <<< "$release")
+          [[ "$supported" =~ ^[0-9]+(\.[0-9]+)+$ ]] || { echo "::error::Cannot read the supported version"; exit 1; }
+          [[ "$latest" =~ ^[0-9]+(\.[0-9]+)+$ ]] || { echo "::error::Unexpected release tag"; exit 1; }
+          echo "Supported: $supported, latest: $latest"
+
+          if [ "$(printf '%s\n' "$supported" "$latest" | sort -V | tail -1)" = "$supported" ]; then
+            echo "Nothing new."
+          elif ! jq -e 'any(.assets[]; .name | endswith("Android-arm64-v8a.apk"))' <<< "$release" > /dev/null; then
+            echo "::notice::$latest has no Android APK yet."
+          else
+            echo "new=$latest" >> "$GITHUB_OUTPUT"
+          fi
+
+      - name: Setup Java
+        if: steps.version.outputs.new
+        uses: actions/setup-java@v6
+        with:
+          distribution: 'temurin'
+          java-version: '21'
+
+      - name: Update the supported version
+        if: steps.version.outputs.new
+        env:
+          NEW: ${{ steps.version.outputs.new }}
+        run: sed -i "s/version = \"[0-9.]*\"/version = \"$NEW\"/" patches/src/main/kotlin/io/github/poiuntwl/ghost/Constants.kt
+
+      - name: Patch the new version
+        if: steps.version.outputs.new
+        run: .github/scripts/verify.sh
+
+      # Commits pushed with the workflow token do not start other workflows, so start the release here.
+      - name: Publish
+        if: steps.version.outputs.new
+        env:
+          NEW: ${{ steps.version.outputs.new }}
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -m "bump: Support $NEW" patches/src/main/kotlin/io/github/poiuntwl/ghost/Constants.kt
+          git push
+          gh workflow run release.yml --ref main
