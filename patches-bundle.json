@@ -1,7 +1,7 @@
 {
-  "created_at": "2026-12-27T00:10:14",
-  "description": "## [1.0.1](https://github.com/poiuntwl/ghost-downloader-patches/compare/v1.0.0...v1.0.1) (2026-12-27)\n\n### 🚀 Updated App Support\n\n* Support 4.7.1 ([4cef1ca](https://github.com/poiuntwl/ghost-downloader-patches/commit/4cef1ca860035583f69870741e3bdc1603be76ee))",
-  "download_url": "https://github.com/poiuntwl/ghost-downloader-patches/releases/download/v1.0.1/patches-1.0.1.mpp",
+  "created_at": "2026-12-27T21:54:23",
+  "description": "## [1.0.2](https://github.com/poiuntwl/ghost-downloader-patches/compare/v1.0.1...v1.0.2) (2026-12-27)\n\n### 🚀 Updated App Support\n\n* Support 4.7.3 ([c328f59](https://github.com/poiuntwl/ghost-downloader-patches/commit/c328f5934827cf7e70304bc266caaddc804867d9))",
+  "download_url": "https://github.com/poiuntwl/ghost-downloader-patches/releases/download/v1.0.2/patches-1.0.2.mpp",
   "signature_download_url": "",
-  "version": "1.0.1"
+  "version": "1.0.2"
 }
