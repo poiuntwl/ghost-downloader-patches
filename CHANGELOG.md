@@ -1,3 +1,9 @@
+## [1.0.1](https://github.com/poiuntwl/ghost-downloader-patches/compare/v1.0.0...v1.0.1) (2026-12-27)
+
+### 🚀 Updated App Support
+
+* Support 4.7.1 ([4cef1ca](https://github.com/poiuntwl/ghost-downloader-patches/commit/4cef1ca860035583f69870741e3bdc1603be76ee))
+
 ## 1.0.0 (2026-12-26)
 
 ### ✨ New Features
